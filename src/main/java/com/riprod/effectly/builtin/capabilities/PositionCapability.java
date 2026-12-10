@@ -1,6 +1,5 @@
 package com.riprod.effectly.builtin.capabilities;
 
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
@@ -59,8 +58,6 @@ public final class PositionCapability implements Capability {
         blockResolved = true;
 
         Vector3i at = getBlockPosition();
-        if (at.y() < ChunkUtil.MIN_Y || at.y() >= ChunkUtil.HEIGHT) return null;
-
         var sectionRef = chunks.getChunkSectionReferenceAtBlock(at.x(), at.y(), at.z());
         if (sectionRef == null || !sectionRef.isValid()) return null;
 

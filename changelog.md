@@ -1,5 +1,8 @@
 # Changelog
 
+# [1.6.1]
+- Updated to Hytale Update 8
+
 # [1.6.0]
 - Added Update 7 support
 

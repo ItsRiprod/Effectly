@@ -10,7 +10,6 @@ import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.MathUtil;
 import com.hypixel.hytale.math.vector.Rotation3fc;
 import com.hypixel.hytale.protocol.BlockMaterial;
@@ -133,8 +132,6 @@ public class WallClimbSystem extends EntityTickingSystem<EntityStore> implements
         int blockYHead = MathUtil.floor(position.y + bodyHeight);
         var chunkStore = world.getChunkStore();
         for (int by = blockYFeet; by <= blockYHead; by++) {
-            if (by < ChunkUtil.MIN_Y || by >= ChunkUtil.HEIGHT) continue;
-
             var sectionRef = chunkStore.getChunkSectionReferenceAtBlock(blockX, by, blockZ);
             if (sectionRef == null || !sectionRef.isValid()) continue;
 
